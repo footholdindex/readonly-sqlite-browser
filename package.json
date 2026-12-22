@@ -1,0 +1,59 @@
+{
+  "name": "readonly-sqlite-browser",
+  "displayName": "Read-only SQLite Browser",
+  "description": "Open large SQLite databases quickly: .db, .sqlite, .sqlite3. From the main file, opening and paging read only the pages they need; a -wal file beside it is read in full. Never writes to your database. Browse, filter, sort, copy, export CSV. Free, no account.",
+  "version": "0.1.0",
+  "publisher": "footholdindex",
+  "license": "MIT",
+  "homepage": "https://github.com/footholdindex/readonly-sqlite-browser",
+  "repository": { "type": "git", "url": "https://github.com/footholdindex/readonly-sqlite-browser" },
+  "bugs": { "email": "hello@footholdindex.com" },
+  "pricing": "Free",
+  "qna": false,
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Data Science", "Visualization", "Other"],
+  "keywords": ["sqlite", "sqlite viewer", "sqlite3", "db viewer", "database viewer", "open db file", ".db", "vscdb", "large sqlite database", "large files", "wal", "without rowid", "read-only", "table viewer", "csv export", "schema", "geopackage", "gpkg", "mbtiles", "blob", "json", "offline", "free", "no size limit"],
+  "icon": "icon.png",
+  "galleryBanner": { "color": "#12343b", "theme": "dark" },
+  "main": "./src/extension.js",
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": { "supported": "limited", "description": "File systems that hand out only whole files are read into memory, up to 256 MB." }
+  },
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "readonlySqliteBrowser.open", "category": "Read-only SQLite Browser", "title": "Open File…" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "readonlySqliteBrowser.open", "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(db|db3|sqlite|sqlite3|sqlitedb|s3db|sl3|vscdb|gpkg|mbtiles)$/i", "group": "navigation" }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "readonlySqliteBrowser.database",
+        "displayName": "Read-only SQLite Browser",
+        "selector": [
+          { "filenamePattern": "*.db" },
+          { "filenamePattern": "*.db3" },
+          { "filenamePattern": "*.sqlite" },
+          { "filenamePattern": "*.sqlite3" },
+          { "filenamePattern": "*.sqlitedb" },
+          { "filenamePattern": "*.s3db" },
+          { "filenamePattern": "*.sl3" },
+          { "filenamePattern": "*.vscdb" },
+          { "filenamePattern": "*.gpkg" },
+          { "filenamePattern": "*.mbtiles" }
+        ],
+        "priority": "default"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=180000 test/*.test.js",
+    "test:page": "node --test --test-timeout=180000 test/page.browser.js",
+    "test:random": "test/random.sh 200 8"
+  }
+}

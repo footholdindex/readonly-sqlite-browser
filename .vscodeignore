@@ -1,0 +1,10 @@
+test/**
+scripts/**
+node_modules/**
+listing/**
+.vscode/**
+.github/**
+.gitignore
+**/*.vsix
+**/*.py
+**/__pycache__/**
